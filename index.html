@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Estúdio de Frases</title>
+  <meta name="description" content="Crie posts de frases e carrosséis para o Instagram e poste pelo celular.">
+  <meta name="theme-color" content="#0E0F12">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="img/icone-192.png">
+  <link rel="apple-touch-icon" href="img/icone-192.png">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca"><span class="aspas">“</span> Estúdio de Frases</div>
+    <button class="chip-arroba" id="chipArroba" type="button"></button>
+  </header>
+
+  <main id="tela" aria-live="polite"></main>
+
+  <nav class="abas" id="abas">
+    <button data-aba="posts" class="ativa" type="button"><span>🗂</span>Posts</button>
+    <button data-aba="hoje" type="button"><span>📅</span>Hoje</button>
+    <button data-aba="estilo" type="button"><span>🎨</span>Estilo</button>
+    <button data-aba="ajustes" type="button"><span>⚙</span>Ajustes</button>
+  </nav>
+
+  <section class="folha" id="editor" hidden></section>
+  <section class="folha" id="folhaIA" hidden></section>
+  <div class="toast" id="toast" hidden></div>
+  <input type="file" id="arquivo" hidden>
+
+  <script src="motor.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
