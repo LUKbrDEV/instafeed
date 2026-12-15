@@ -442,13 +442,30 @@ function telaHoje() {
         <div class="linha-bot" style="margin-bottom:0"><button class="bot ${it.postado ? "" : "acento"} cheio" data-postar="${k}">📤 Postar</button>
           <button class="bot" data-abrir="${k}">Abrir</button><button class="bot" data-trocar="${k}">↻</button></div></div>`;
     }).join("") || `<div class="vazio">Nenhum horário ativo. Configure em Ajustes.</div>`}</div>
-    <h2>Lembretes</h2>
-    <p class="suave">Adicione os horários na agenda do celular para receber um aviso todo dia na hora de postar.</p>
-    <button class="bot cheio" id="bIcs" style="width:100%">🔔 Adicionar lembretes na agenda</button>`;
+    <h2>🔔 Lembretes no celular</h2>
+    <p class="suave">Toque em cada horário para criar um evento diário na Agenda do Google e receber a notificação na hora de postar.
+      Na tela da Agenda, confira a notificação (“No horário do evento”) e toque em Salvar.</p>
+    <div class="lista">${slotsAtivos().map((h, k) => `<a class="bot" style="justify-content:space-between" href="${linkAgenda(h)}" target="_blank" rel="noopener">
+      <span>⏰ ${h.hora} · Postar ${h.tipo}</span><span>Adicionar ›</span></a>`).join("")}</div>
+    <button class="bot" id="bIcs" style="width:100%;margin-top:10px">📅 Outra agenda (Samsung etc.): baixar arquivo .ics</button>`;
   $("#tela").querySelectorAll("[data-postar]").forEach((b) => (b.onclick = () => postar(...itens[+b.dataset.postar].ref)));
   $("#tela").querySelectorAll("[data-abrir]").forEach((b) => (b.onclick = () => abrirEditor(...itens[+b.dataset.abrir].ref)));
   $("#tela").querySelectorAll("[data-trocar]").forEach((b) => (b.onclick = () => trocarSlot(itens[+b.dataset.trocar])));
   $("#bIcs").onclick = baixarIcs;
+}
+
+function linkAgenda(h) {
+  const hoje = hojeStr().replace(/-/g, ""), [hh, mm] = h.hora.split(":").map(Number);
+  const fim = new Date(2000, 0, 1, hh, mm + 10);
+  const p = (n) => String(n).padStart(2, "0");
+  const dt = (H, M) => `${hoje}T${p(H)}${p(M)}00`;
+  const app = location.href.split("#")[0].split("?")[0];
+  const q = new URLSearchParams({
+    action: "TEMPLATE", text: `📤 Postar ${h.tipo} no Instagram`,
+    dates: `${dt(hh, mm)}/${dt(fim.getHours(), fim.getMinutes())}`, ctz: "America/Sao_Paulo",
+    recur: "RRULE:FREQ=DAILY", details: `Hora de postar! Abra o Estúdio de Frases > Hoje e toque em Postar:\n${app}`,
+  });
+  return "https://calendar.google.com/calendar/render?" + q.toString();
 }
 
 function trocarSlot(x) {
@@ -469,7 +486,7 @@ function baixarIcs() {
     "BEGIN:VEVENT", `UID:estudio-frases-${k}-${x.hora.replace(":", "")}@lukbrdev.github.io`, `DTSTAMP:${stamp}`,
     `DTSTART:${d}T${x.hora.replace(":", "")}00`, "DURATION:PT10M", "RRULE:FREQ=DAILY",
     `SUMMARY:📤 Postar ${x.tipo} no Instagram`, "DESCRIPTION:Abra o Estúdio de Frases > Hoje e toque em Postar.",
-    "URL:https://lukbrdev.github.io/estudio/", "BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:PT0M",
+    `URL:${location.href.split("#")[0].split("?")[0]}`, "BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:PT0M",
     `DESCRIPTION:Hora de postar ${x.tipo}`, "END:VALARM", "END:VEVENT"].join("\r\n"));
   const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//LukBrDev//Estudio de Frases//PT", "CALSCALE:GREGORIAN", ...ev, "END:VCALENDAR"].join("\r\n");
   baixar([new File([ics], "lembretes-postagem.ics", { type: "text/calendar" })]);

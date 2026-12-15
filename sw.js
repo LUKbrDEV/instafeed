@@ -1,5 +1,5 @@
 /* Service worker do Estúdio de Frases: funciona offline (menos a IA). */
-const VERSAO = "estudio-v1";
+const VERSAO = "estudio-v2";
 const BASICO = ["./", "index.html", "app.css", "app.js", "motor.js", "manifest.webmanifest", "conteudo-inicial.json",
   "img/marca-dagua.png", "img/marca-dagua-com-nome.png", "img/icone-192.png", "img/icone-512.png",
   "fontes/Poppins-Bold.ttf", "fontes/Poppins-Regular.ttf", "fontes/Poppins-Medium.ttf", "fontes/Anton-Regular.ttf"];
